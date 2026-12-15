@@ -31,7 +31,7 @@ func main() {
 	if cfg.PublicDir != "" {
 		publicFs = os.DirFS(cfg.PublicDir)
 	}
-	e, err := epoxy.New(publicFs, cfg.PublicPrefix, cfg.Routes...)
+	e, err := epoxy.New(publicFs, cfg.PublicPrefix, cfg.PreviewTarget, cfg.Routes...)
 	if err != nil {
 		log.New().WithError(err).Fatal("failed to init epoxy")
 	}

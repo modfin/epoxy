@@ -21,8 +21,19 @@ type Epoxy interface {
 	Finalize(name string, addr string) Epoxy
 }
 
-func New(publicDir fs.FS, publicPrefix string, routes ...Route) (Epoxy, error) {
+func New(publicDir fs.FS, publicPrefix string, previewTarget string, routes ...Route) (Epoxy, error) {
 	mux := http.NewServeMux()
+
+	var preview http.Handler
+	if previewTarget != "" {
+		target, err := url.Parse(previewTarget)
+		if err != nil {
+			return nil, fmt.Errorf("could not parse preview target: %w", err)
+		}
+		preview = httputil.NewSingleHostReverseProxy(target)
+		mux.Handle("/_preview/", preview)
+		log.New().WithField("target", previewTarget).Info("hosting previews")
+	}
 
 	proxiedRoot := false
 
@@ -62,6 +73,9 @@ func New(publicDir fs.FS, publicPrefix string, routes ...Route) (Epoxy, error) {
 		publicPrefix = path.Clean("/" + strings.TrimPrefix(publicPrefix, "/"))
 		f := fallbackfs.New(publicDir, "index.html")
 		h := http.StripPrefix(publicPrefix, http.FileServer(http.FS(f)))
+		if preview != nil {
+			h = previewHandler(preview, h)
+		}
 		attachToMux(mux, publicPrefix, h)
 		if !proxiedRoot && publicPrefix != "/" {
 			mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
