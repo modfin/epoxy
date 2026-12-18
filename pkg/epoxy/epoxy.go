@@ -74,6 +74,9 @@ func New(publicDir fs.FS, publicPrefix string, previewTarget string, routes ...R
 		f := fallbackfs.New(publicDir, "index.html")
 		h := http.StripPrefix(publicPrefix, http.FileServer(http.FS(f)))
 		if preview != nil {
+			if publicPrefix != "/" {
+				preview = http.StripPrefix(publicPrefix, preview)
+			}
 			h = previewHandler(preview, h)
 		}
 		attachToMux(mux, publicPrefix, h)

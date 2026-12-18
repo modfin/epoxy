@@ -18,7 +18,7 @@ Settings are defined through environment variables.
 * `PUBLIC_PREFIX` path where the web application expects to find static files.
 
 #### codemcp previews (optional)
-* `PREVIEW_TARGET` preview server, e.g. `http://codemcp-preview:8080`. Sends `/_preview/*`, and static file requests with the `__Host-codemcp-preview` cookie, to it with the original `Host`. Routes in `ROUTES` are unchanged.
+* `PREVIEW_TARGET` preview server, e.g. `http://codemcp-preview:8080`. Sends `/_preview/*`, and static file requests with the `__Host-codemcp-preview` cookie, to it with the original `Host` and without `PUBLIC_PREFIX`. Routes in `ROUTES` are unchanged.
 
 ### Server modes
 All different types of server modes can be combined at the same time, on different ports.

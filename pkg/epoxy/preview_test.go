@@ -52,6 +52,20 @@ func TestPreview(t *testing.T) {
 		}
 	}
 
+	prefixed, err := New(public, "/admin", preview.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for path, want := range map[string]string{
+		"/admin/":        "preview admin.test/",
+		"/admin/main.js": "preview admin.test/main.js",
+		"/_preview/open": "preview admin.test/_preview/open",
+	} {
+		if got := get(prefixed, path, true); got != want {
+			t.Errorf("prefixed %s: got %q, want %q", path, got, want)
+		}
+	}
+
 	off, err := New(public, "/", "", Route{Prefix: "/api/x", Target: api.URL})
 	if err != nil {
 		t.Fatal(err)
