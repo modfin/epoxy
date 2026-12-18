@@ -23,6 +23,8 @@ type config struct {
 	PublicDir    string `env:"PUBLIC_DIR"`
 	PublicPrefix string `env:"PUBLIC_PREFIX"`
 
+	PreviewTarget string `env:"PREVIEW_TARGET"`
+
 	CfAddr    string `env:"CF_ADDR" envDefault:"127.0.0.1:8080"`
 	CfJwksUrl string `env:"CF_JWKS_URL"`
 	CfAppAud  string `env:"CF_APP_AUD"`
@@ -73,6 +75,7 @@ func Get() Config {
 			Routes:                routes,
 			PublicDir:             strings.TrimSpace(c.PublicDir),
 			PublicPrefix:          strings.TrimSpace(c.PublicPrefix),
+			PreviewTarget:         strings.TrimSpace(c.PreviewTarget),
 			CfAddr:                strings.TrimSpace(c.CfAddr),
 			CfJwkUrl:              strings.TrimSpace(c.CfJwksUrl),
 			CfAppAud:              strings.TrimSpace(c.CfAppAud),
@@ -116,6 +119,7 @@ type Config struct {
 	Routes                        []epoxy.Route
 	PublicDir                     string
 	PublicPrefix                  string
+	PreviewTarget                 string
 	CfAddr                        string
 	CfJwkUrl                      string
 	CfAppAud                      string
